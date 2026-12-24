@@ -2,102 +2,119 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#090b12">
-  <meta name="description" content="AERIAL X release catalogue. Downloads require a one-time QR grant, an authenticated AERIAL X account and valid entitlement.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b13">
+  <meta name="description" content="AERIAL X Web — official application releases and customer downloads.">
   <meta name="robots" content="index,follow">
-  <title>AERIAL X | Secure Release Centre</title>
+  <title>AERIAL X Web | Release Centre</title>
   <style>
-    :root{color-scheme:dark;--bg:#080a10;--panel:#121722;--panel2:#171e2b;--red:#e21d40;--red2:#8f1028;--text:#f6f7fb;--muted:#aab4c6;--line:#30394a;--green:#7dd3a7;--amber:#f4c56a}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#421322 0,#17111c 34%,var(--bg) 70%);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-    main{width:min(980px,92vw);margin:auto;padding:42px 0 60px}.hero{text-align:center;padding:28px 18px 32px}
-    .mark{width:112px;height:112px;margin:auto;display:block;filter:drop-shadow(0 10px 26px #d9102e55)}
-    .eyebrow{font-size:.75rem;letter-spacing:.19em;text-transform:uppercase;color:#f3a2b1;font-weight:800}
-    h1{font-size:clamp(2.1rem,7vw,3.7rem);line-height:1.08;letter-spacing:.045em;margin:10px 0}
-    h2{font-size:1.25rem;margin:0 0 14px}.lead{max-width:720px;margin:14px auto 0;color:var(--muted)}
-    .panel{margin:18px 0;padding:24px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#171d29f2,#0e121bee);box-shadow:0 20px 55px #0006}
-    .status{display:flex;gap:12px;align-items:flex-start;border:1px solid #755b26;background:#2b2111;border-radius:14px;padding:15px;color:#f8e1aa}
-    .status strong{display:block;color:#ffe6ae}.dot{width:10px;height:10px;margin-top:7px;border-radius:50%;background:var(--amber);flex:none}
-    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-    .tile{padding:15px;border-radius:14px;background:var(--panel2);border:1px solid var(--line)}
-    .tile b{display:block;margin-bottom:5px}.muted{color:var(--muted)}
-    .version{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-    .version-name{font-size:1.35rem;font-weight:800}.pill{display:inline-block;border:1px solid #824052;border-radius:999px;padding:4px 10px;color:#ffc0cc;font-size:.75rem;font-weight:800;letter-spacing:.06em}
-    ol{padding-left:22px}.rules li{margin:9px 0}.fine{font-size:.9rem;color:var(--muted)}
-    footer{text-align:center;color:#7f899a;padding-top:24px;font-size:.85rem}
-    a{color:#ff9eaf}code{font-family:ui-monospace,Consolas,monospace;color:#ffd3dc}
-    @media(max-width:700px){.grid{grid-template-columns:1fr}.panel{padding:18px}main{padding-top:22px}}
+    :root{color-scheme:dark;--bg:#080a12;--ink:#f7f8fc;--muted:#aeb8ca;--line:#ffffff20;--glass:#ffffff0d;--red:#f02c50;--red2:#a81434;--gold:#ffd58a;--mint:#9de8c1}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 12% 4%,#67203b88 0,transparent 38%),radial-gradient(ellipse at 92% 24%,#173c5980 0,transparent 34%),linear-gradient(145deg,#090b14,#111522 52%,#090b13);background-attachment:fixed}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,#000,transparent 88%)}
+    .shell{width:min(1120px,calc(100% - 40px));margin:0 auto;padding:26px 0 64px;position:relative}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 4px 22px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.12em}
+    .brand-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#fa3155,#86132d);box-shadow:0 8px 26px #ec23464d;font-size:1.1rem}
+    .top-tag{font-size:.76rem;color:#f4b7c4;letter-spacing:.16em;text-transform:uppercase}
+    .hero{padding:clamp(28px,6vw,72px) clamp(18px,5vw,54px);text-align:center;border:1px solid #ffffff24;border-radius:30px;background:linear-gradient(135deg,#ffffff18,#ffffff08 55%,#e52d4d0d);backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%);box-shadow:0 28px 90px #0007,inset 0 1px #ffffff20;overflow:hidden;position:relative}
+    .hero:after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;right:-170px;top:-210px;background:#e92c5130;filter:blur(14px);pointer-events:none}
+    .eyebrow{color:#ff9eaf;font-size:.75rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+    h1{font-size:clamp(2.25rem,7vw,5rem);line-height:1.04;letter-spacing:.035em;margin:14px 0 18px}
+    .gradient{background:linear-gradient(100deg,#fff 15%,#ffb6c4 55%,#f04465);background-clip:text;-webkit-background-clip:text;color:transparent}
+    .lead{max-width:710px;margin:0 auto;color:#c2cada;font-size:clamp(1rem,2vw,1.14rem)}
+    .hero-foot{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:28px}
+    .chip{padding:8px 13px;border:1px solid #ffffff24;border-radius:999px;background:#ffffff0c;color:#dce3ef;font-size:.82rem}
+    .layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:18px;margin-top:20px;align-items:stretch}
+    .glass{min-width:0;padding:clamp(20px,3vw,30px);border:1px solid #ffffff20;border-radius:24px;background:linear-gradient(145deg,#ffffff15,#ffffff08 58%,#ffffff05);backdrop-filter:blur(20px) saturate(135%);-webkit-backdrop-filter:blur(20px) saturate(135%);box-shadow:0 18px 52px #0005,inset 0 1px #ffffff17}
+    .glass h2{font-size:1.15rem;margin:0 0 14px;letter-spacing:.01em}
+    .release-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    .release-name{font-size:1.35rem;font-weight:850;line-height:1.3}
+    .version{color:var(--muted);font-size:.9rem;margin-top:5px}
+    .status{display:flex;gap:13px;align-items:flex-start;margin-top:22px;padding:16px;border:1px solid #e9b85c55;border-radius:17px;background:linear-gradient(120deg,#9a6a1b26,#ffffff08)}
+    .status-dot{width:10px;height:10px;flex:none;border-radius:50%;margin-top:8px;background:var(--gold);box-shadow:0 0 18px #ffd58a88}
+    .status strong{display:block;color:#ffe4b2;margin-bottom:3px}
+    .status p{margin:0;color:#d6c7a8;font-size:.92rem}
+    .requirements{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+    .requirement{min-width:0;padding:16px;border:1px solid #ffffff17;border-radius:16px;background:#070b1490}
+    .requirement b{display:block;font-size:.83rem;color:#b7c2d4;margin-bottom:5px}
+    .requirement span{font-size:1.05rem;font-weight:750;overflow-wrap:anywhere}
+    .small{color:var(--muted);font-size:.86rem;margin:14px 0 0}
+    .steps{list-style:none;padding:0;margin:0;display:grid;gap:13px}
+    .steps li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start;color:#d6ddea}
+    .num{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:#f02c5026;border:1px solid #f02c5055;color:#ff9cad;font-weight:850;font-size:.82rem}
+    .feature-list{display:grid;gap:10px}
+    .feature{padding:13px 14px;border:1px solid #ffffff17;border-radius:14px;background:#ffffff08;color:#d8dfeb}
+    .feature b{display:block;color:#fff;font-size:.91rem}
+    .feature span{font-size:.84rem;color:var(--muted)}
+    .footer{padding:26px 8px 0;text-align:center;color:#8995a9;font-size:.82rem}
+    @media(max-width:760px){.shell{width:min(100% - 24px,600px);padding-top:12px}.layout{grid-template-columns:1fr}.topbar{padding-bottom:14px}.hero{border-radius:23px}.glass{border-radius:20px}}
+    @media(max-width:420px){.requirements{grid-template-columns:1fr}.top-tag{font-size:.65rem}.brand{letter-spacing:.08em}.shell{width:calc(100% - 20px)}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    @supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.hero,.glass{background:#151b29f5}}
   </style>
 </head>
 <body>
-<main>
-  <header class="hero">
-    <svg class="mark" viewBox="0 0 512 512" role="img" aria-label="AERIAL X emblem">
-      <path d="M66 74H178L256 174 334 74H446L306 256 446 438H334L256 338 178 438H66L206 256Z" fill="#11131a" stroke="#f1f4fa" stroke-width="18" stroke-linejoin="round"/>
-      <path d="M82 92H166L256 207 238 231 126 92ZM274 281L292 257 430 420H346Z" fill="#d9102e"/>
-      <path d="M346 92H430L274 231 256 207ZM238 281L256 305 166 420H82Z" fill="#252a35"/>
-      <path d="M150 255c0-36 29-65 65-65h37c21 0 38 17 38 38s-17 38-38 38h-34" fill="none" stroke="#f4f6fb" stroke-width="25" stroke-linecap="round"/>
-      <path d="M362 257c0 36-29 65-65 65h-37c-21 0-38-17-38-38s17-38 38-38h34" fill="none" stroke="#ff233f" stroke-width="25" stroke-linecap="round"/>
-      <circle cx="152" cy="256" r="22" fill="#ff263f"/><circle cx="360" cy="256" r="22" fill="#eaf4ff"/>
-    </svg>
-    <div class="eyebrow">Official AERIAL X release catalogue</div>
-    <h1>SECURE RELEASE CENTRE</h1>
-    <p class="lead">One permanent place for AERIAL X applications, current versions, compatibility requirements and verified release information. The page is public; installation files are not.</p>
-  </header>
+  <div class="shell">
+    <nav class="topbar" aria-label="AERIAL X">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">X</span><span>AERIAL X</span></div>
+      <div class="top-tag">AERIAL X Web</div>
+    </nav>
+    <header class="hero">
+      <div class="eyebrow">Official digital release platform</div>
+      <h1><span class="gradient">AERIAL X</span><br>Release Centre</h1>
+      <p class="lead">Your secure destination for AERIAL X applications, release information and customer downloads — presented in one clean, connected experience.</p>
+      <div class="hero-foot"><span class="chip">Official releases</span><span class="chip">Secure customer access</span><span class="chip">Mobile ready</span></div>
+    </header>
 
-  <section class="panel">
-    <div class="status" role="status" aria-live="polite">
-      <span class="dot" aria-hidden="true"></span>
-      <div><strong>Protected downloads are currently locked.</strong>
-        The PC-hosted authentication and release gateway has not yet been connected and verified. No APK or checksum file is exposed from this page. Do not use a third-party mirror or an unverified download link.
-      </div>
+    <div class="layout">
+      <section class="glass">
+        <h2>Latest release</h2>
+        <div class="release-head">
+          <div><div class="release-name">AERIAL X LINK for Android</div><div class="version">Version 1.1.0 · Build 101</div></div>
+          <span class="chip">Release preview</span>
+        </div>
+        <div class="status" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <div><strong>Customer downloads are temporarily unavailable</strong><p>The secure download service is not connected yet. This page currently provides release information only; no installation file is being served.</p></div>
+        </div>
+        <p class="small">When the secure service is online, eligible customers will be able to continue through the protected download flow from this page.</p>
+      </section>
+
+      <section class="glass">
+        <h2>Compatibility</h2>
+        <div class="requirements">
+          <div class="requirement"><b>Android</b><span>8.0 or later</span></div>
+          <div class="requirement"><b>Physical memory</b><span>6 GB minimum</span></div>
+          <div class="requirement"><b>Free storage</b><span>800 MB+</span></div>
+          <div class="requirement"><b>Package</b><span>Android app</span></div>
+        </div>
+        <p class="small">The optional CHASE on-device model needs additional storage. Device compatibility is checked by the app and release service, not by this public information page.</p>
+      </section>
     </div>
-  </section>
 
-  <section class="panel">
-    <h2>Current application release</h2>
-    <div class="version">
-      <div><div class="version-name">AERIAL X LINK for Android</div><div class="muted">Version 1.1.0 · version code 101</div></div>
-      <span class="pill">DEBUG / TEST BUILD</span>
+    <div class="layout">
+      <section class="glass">
+        <h2>Protected customer access</h2>
+        <ol class="steps">
+          <li><span class="num">01</span><span>Open the release page using the current AERIAL X installation QR.</span></li>
+          <li><span class="num">02</span><span>Continue with your verified AERIAL X Customer Account.</span></li>
+          <li><span class="num">03</span><span>The secure service checks access and device compatibility.</span></li>
+          <li><span class="num">04</span><span>If approved, the service provides the requested release securely.</span></li>
+        </ol>
+      </section>
+      <section class="glass">
+        <h2>Connected Companion tools</h2>
+        <div class="feature-list">
+          <div class="feature"><b>Dynamic file-transfer QR</b><span>Generated inside Companion Workspace for an approved transfer.</span></div>
+          <div class="feature"><b>Wi-Fi connection QR</b><span>A separate QR for joining the selected local network.</span></div>
+          <div class="feature"><b>Phone-pairing QR</b><span>Separate from installation and transfer credentials.</span></div>
+        </div>
+        <p class="small">These Companion QR codes are created in the desktop app, not on this public catalogue page.</p>
+      </section>
     </div>
-    <p class="fine">This catalogue entry describes the current CI build. It is not a public download link and does not mean a production-signed release is available.</p>
-  </section>
-
-  <section class="panel">
-    <h2>Device compatibility requirements</h2>
-    <div class="grid">
-      <div class="tile"><b>Android version</b><span>Android 8.0 Oreo or later (API 26+)</span><div class="fine">The Android application declares API 26 as its minimum SDK.</div></div>
-      <div class="tile"><b>Physical RAM</b><span>6 GB minimum</span><div class="fine">AERIAL X LINK release compatibility policy. The download gateway must verify device capability before issuing a file grant.</div></div>
-      <div class="tile"><b>Free storage</b><span>At least 800 MB</span><div class="fine">Required before downloading the optional CHASE on-device model; more space is recommended for app data and transfers.</div></div>
-    </div>
-    <p class="fine">A normal webpage cannot reliably read a phone's exact physical RAM. The release service must not treat browser hints or a user-entered value as proof. Until trusted device verification is available, this page will not issue an APK download grant.</p>
-  </section>
-
-  <section class="panel">
-    <h2>Who can install AERIAL X LINK?</h2>
-    <ol class="rules">
-      <li>The user must scan a current AERIAL X download QR generated by an authorised AERIAL X release screen.</li>
-      <li>The user must sign in with an existing, verified AERIAL X account.</li>
-      <li>Normal accounts must have an active paid subscription that includes LINK access.</li>
-      <li>Founder accounts receive the Founder-approved free entitlement.</li>
-      <li>The release gateway validates the account, subscription, device policy, requested app version and one-time QR grant before releasing any file.</li>
-    </ol>
-    <p class="fine">Knowing this webpage address is never sufficient. A copied, expired or already-redeemed QR grant must not unlock another download. APK and checksum bytes must be served only through the authenticated private release gateway.</p>
-  </section>
-
-  <section class="panel">
-    <h2>How the protected release flow will work</h2>
-    <ol>
-      <li>Open the AERIAL X Release Centre by scanning the download QR.</li>
-      <li>Authenticate with the AERIAL X account flow.</li>
-      <li>The PC-hosted release service checks Founder status or active paid LINK entitlement.</li>
-      <li>The service verifies the phone's compatibility and consumes the short-lived, single-use grant.</li>
-      <li>Only then does it stream the requested APK and its matching SHA-256 checksum.</li>
-    </ol>
-    <p class="fine">Installation QR, phone-pairing QR, file-transfer QR and Wi-Fi QR remain separate credentials with separate purposes.</p>
-  </section>
-
-  <footer>AERIAL X · Release catalogue · No direct APK links · No public file bucket</footer>
-</main>
+    <footer class="footer">AERIAL X Web · Official release information · Secure downloads will appear here when available</footer>
+  </div>
 </body>
 </html>
