@@ -1,16 +1,103 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b12"><meta name="description" content="AERIAL X LINK — secure Android companion for AERIAL X desktop."><title>AERIAL X LINK — Android Companion</title>
-<style>
-:root{color-scheme:dark;--red:#e11d3f;--ink:#090b12;--panel:#151923;--muted:#aeb7c8;--line:#343b4b}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#32101b 0,#10131d 42%,var(--ink) 78%);color:#f6f7fb;font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}main{width:min(920px,92vw);margin:0 auto;padding:52px 0 64px}.hero{text-align:center;padding:30px 18px 34px}.logo{width:142px;height:142px;filter:drop-shadow(0 12px 30px #d9102e55)}h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.05;margin:14px 0 8px;letter-spacing:.05em}.tag{color:#f1a5b3;text-transform:uppercase;letter-spacing:.17em;font-size:.78rem;font-weight:700}.lead{max-width:650px;margin:16px auto;color:var(--muted)}.panel{background:linear-gradient(145deg,#171c28ee,#10131bee);border:1px solid var(--line);border-radius:22px;padding:26px;margin:18px 0;box-shadow:0 22px 65px #0007}.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}.button{display:inline-block;text-decoration:none;border-radius:999px;padding:13px 22px;font-weight:750}.primary{background:linear-gradient(110deg,#b80f2b,var(--red));color:white}.secondary{border:1px solid #667085;color:#f5f6fa}h2{margin:0 0 12px;font-size:1.25rem}p{margin:10px 0}.muted{color:var(--muted)}.notice{border-left:3px solid var(--red);padding:10px 14px;background:#e11d3f12;color:#dce1eb;border-radius:6px}footer{text-align:center;color:#8f98aa;font-size:.86rem;padding-top:16px}
-</style></head><body><main>
-<header class="hero">
-<svg class="logo" viewBox="0 0 512 512" role="img" aria-label="AERIAL X LINK emblem"><path d="M66 74H178L256 174 334 74H446L306 256 446 438H334L256 338 178 438H66L206 256Z" fill="#11131a" stroke="#f1f4fa" stroke-width="18" stroke-linejoin="round"/><path d="M82 92H166L256 207 238 231 126 92ZM274 281L292 257 430 420H346Z" fill="#d9102e"/><path d="M346 92H430L274 231 256 207ZM238 281L256 305 166 420H82Z" fill="#252a35"/><path d="M150 255c0-36 29-65 65-65h37c21 0 38 17 38 38s-17 38-38 38h-34" fill="none" stroke="#f4f6fb" stroke-width="25" stroke-linecap="round"/><path d="M362 257c0 36-29 65-65 65h-37c-21 0-38-17-38-38s17-38 38-38h34" fill="none" stroke="#ff233f" stroke-width="25" stroke-linecap="round"/><circle cx="152" cy="256" r="22" fill="#ff263f"/><circle cx="360" cy="256" r="22" fill="#eaf4ff"/></svg>
-<div class="tag">Secure Android Companion</div><h1>AERIAL X LINK</h1><p class="lead">Connect your Android phone to your AERIAL X desktop Companion Workspace with secure pairing, approved file exchange, voice features and account-scoped controls.</p>
-<div class="actions"><a class="button primary" href="https://github.com/stevenkalale26-art/AERIAL_X_LINK_DOWNLOAD/releases/latest/download/AERIAL-X-LINK-V1-1.1.0.apk">Download Android APK</a><a class="button secondary" href="https://github.com/stevenkalale26-art/AERIAL_X_LINK_DOWNLOAD/releases/latest/download/SHA256SUMS.txt">Release notes &amp; checksum</a></div>
-</header>
-<section class="panel"><h2>Scan to install</h2><p>In the desktop Companion Workspace, open <strong>Downloads</strong> and scan the separate <strong>INSTALLATION QR</strong> with your phone camera or the LINK QR scanner. It opens this page only; it does not pair devices or grant file access. Download and install AERIAL X LINK 1.1.0 below, then use the separate temporary <strong>PAIRING QR</strong> from the desktop Device Pairing screen. File-transfer QR codes are separate and work only after pairing.</p></section>
-<section class="panel"><h2>Install AERIAL X LINK</h2><ol><li>Open this page on your Android phone.</li><li>Choose <strong>Download Android APK</strong>. The APK downloads directly from this page.</li><li>Check <a href="https://github.com/stevenkalale26-art/AERIAL_X_LINK_DOWNLOAD/releases/latest/download/SHA256SUMS.txt" style="color:#ff9caf">the published SHA-256 checksum</a> before installing.</li><li>Open the downloaded APK and approve installation through Android's normal installer prompts.</li><li>Launch AERIAL X LINK, then pair it with your authenticated AERIAL X desktop Companion Workspace using the separate, temporary pairing QR.</li></ol><p class="notice">AERIAL X LINK 1.1.0 is a test/debug build. Check the SHA-256 file before installing. Android will ask you to confirm installation using its normal security prompts; this is not a Play Store release.</p></section>
-<section class="panel"><h2>About the app</h2><p>AERIAL X LINK is the Android companion for the AERIAL X desktop platform. It connects your phone to your computer through secure, owner-approved pairing while keeping customer workspaces separate and protected across devices and sessions.</p><p>Use LINK to view authorised workspaces, check device status, review Companion notifications, acknowledge updates, and manage approved file exchanges. It supports phone-to-PC and PC-to-phone transfers with integrity checks, progress, destination selection, and desktop approval for incoming files.</p><p>CHASE, the AERIAL X voice assistant, adds push-to-talk interaction powered by an optional Qwen3-0.6B INT4 model on supported Android devices. CHASE suggests structured commands for review; it cannot directly run commands. Connected AERIAL X services provide advanced assistance when available.</p><p>Optional voice notifications can read selected Companion alerts aloud, with private-announcement mode, category controls, quiet hours, and stop controls. Phone alerts, communication handoff, productivity tools, and Wake-on-LAN depend on permissions, network support, and enabled desktop services.</p><p>LINK uses encrypted HTTPS, certificate pinning, Android Keystore credentials, short-lived pairing challenges, account-scoped permissions, and confirmation for consequential actions. It does not provide hidden recording, covert tracking, silent calling, or unrestricted remote control.</p><p>AERIAL X LINK helps your phone and computer work together transparently, with clear status reporting and user control.</p></section>
-<section class="panel"><h2>Security and availability</h2><p class="muted">Customer workspaces remain separate and protected. Phone actions require OS permissions and owner review. AI models can propose approved tool calls but cannot execute them directly. Some capabilities depend on the desktop Companion service, Android version, hardware and network support.</p></section>
-<footer>AERIAL X LINK 1.1.0 · Android companion · Test build · 2026</footer>
-</main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="AERIAL X release catalogue. Downloads require a one-time QR grant, an authenticated AERIAL X account and valid entitlement.">
+  <meta name="robots" content="index,follow">
+  <title>AERIAL X | Secure Release Centre</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080a10;--panel:#121722;--panel2:#171e2b;--red:#e21d40;--red2:#8f1028;--text:#f6f7fb;--muted:#aab4c6;--line:#30394a;--green:#7dd3a7;--amber:#f4c56a}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#421322 0,#17111c 34%,var(--bg) 70%);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    main{width:min(980px,92vw);margin:auto;padding:42px 0 60px}.hero{text-align:center;padding:28px 18px 32px}
+    .mark{width:112px;height:112px;margin:auto;display:block;filter:drop-shadow(0 10px 26px #d9102e55)}
+    .eyebrow{font-size:.75rem;letter-spacing:.19em;text-transform:uppercase;color:#f3a2b1;font-weight:800}
+    h1{font-size:clamp(2.1rem,7vw,3.7rem);line-height:1.08;letter-spacing:.045em;margin:10px 0}
+    h2{font-size:1.25rem;margin:0 0 14px}.lead{max-width:720px;margin:14px auto 0;color:var(--muted)}
+    .panel{margin:18px 0;padding:24px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#171d29f2,#0e121bee);box-shadow:0 20px 55px #0006}
+    .status{display:flex;gap:12px;align-items:flex-start;border:1px solid #755b26;background:#2b2111;border-radius:14px;padding:15px;color:#f8e1aa}
+    .status strong{display:block;color:#ffe6ae}.dot{width:10px;height:10px;margin-top:7px;border-radius:50%;background:var(--amber);flex:none}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .tile{padding:15px;border-radius:14px;background:var(--panel2);border:1px solid var(--line)}
+    .tile b{display:block;margin-bottom:5px}.muted{color:var(--muted)}
+    .version{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    .version-name{font-size:1.35rem;font-weight:800}.pill{display:inline-block;border:1px solid #824052;border-radius:999px;padding:4px 10px;color:#ffc0cc;font-size:.75rem;font-weight:800;letter-spacing:.06em}
+    ol{padding-left:22px}.rules li{margin:9px 0}.fine{font-size:.9rem;color:var(--muted)}
+    footer{text-align:center;color:#7f899a;padding-top:24px;font-size:.85rem}
+    a{color:#ff9eaf}code{font-family:ui-monospace,Consolas,monospace;color:#ffd3dc}
+    @media(max-width:700px){.grid{grid-template-columns:1fr}.panel{padding:18px}main{padding-top:22px}}
+  </style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <svg class="mark" viewBox="0 0 512 512" role="img" aria-label="AERIAL X emblem">
+      <path d="M66 74H178L256 174 334 74H446L306 256 446 438H334L256 338 178 438H66L206 256Z" fill="#11131a" stroke="#f1f4fa" stroke-width="18" stroke-linejoin="round"/>
+      <path d="M82 92H166L256 207 238 231 126 92ZM274 281L292 257 430 420H346Z" fill="#d9102e"/>
+      <path d="M346 92H430L274 231 256 207ZM238 281L256 305 166 420H82Z" fill="#252a35"/>
+      <path d="M150 255c0-36 29-65 65-65h37c21 0 38 17 38 38s-17 38-38 38h-34" fill="none" stroke="#f4f6fb" stroke-width="25" stroke-linecap="round"/>
+      <path d="M362 257c0 36-29 65-65 65h-37c-21 0-38-17-38-38s17-38 38-38h34" fill="none" stroke="#ff233f" stroke-width="25" stroke-linecap="round"/>
+      <circle cx="152" cy="256" r="22" fill="#ff263f"/><circle cx="360" cy="256" r="22" fill="#eaf4ff"/>
+    </svg>
+    <div class="eyebrow">Official AERIAL X release catalogue</div>
+    <h1>SECURE RELEASE CENTRE</h1>
+    <p class="lead">One permanent place for AERIAL X applications, current versions, compatibility requirements and verified release information. The page is public; installation files are not.</p>
+  </header>
+
+  <section class="panel">
+    <div class="status" role="status" aria-live="polite">
+      <span class="dot" aria-hidden="true"></span>
+      <div><strong>Protected downloads are currently locked.</strong>
+        The PC-hosted authentication and release gateway has not yet been connected and verified. No APK or checksum file is exposed from this page. Do not use a third-party mirror or an unverified download link.
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Current application release</h2>
+    <div class="version">
+      <div><div class="version-name">AERIAL X LINK for Android</div><div class="muted">Version 1.1.0 · version code 101</div></div>
+      <span class="pill">DEBUG / TEST BUILD</span>
+    </div>
+    <p class="fine">This catalogue entry describes the current CI build. It is not a public download link and does not mean a production-signed release is available.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Device compatibility requirements</h2>
+    <div class="grid">
+      <div class="tile"><b>Android version</b><span>Android 8.0 Oreo or later (API 26+)</span><div class="fine">The Android application declares API 26 as its minimum SDK.</div></div>
+      <div class="tile"><b>Physical RAM</b><span>6 GB minimum</span><div class="fine">AERIAL X LINK release compatibility policy. The download gateway must verify device capability before issuing a file grant.</div></div>
+      <div class="tile"><b>Free storage</b><span>At least 800 MB</span><div class="fine">Required before downloading the optional CHASE on-device model; more space is recommended for app data and transfers.</div></div>
+    </div>
+    <p class="fine">A normal webpage cannot reliably read a phone's exact physical RAM. The release service must not treat browser hints or a user-entered value as proof. Until trusted device verification is available, this page will not issue an APK download grant.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Who can install AERIAL X LINK?</h2>
+    <ol class="rules">
+      <li>The user must scan a current AERIAL X download QR generated by an authorised AERIAL X release screen.</li>
+      <li>The user must sign in with an existing, verified AERIAL X account.</li>
+      <li>Normal accounts must have an active paid subscription that includes LINK access.</li>
+      <li>Founder accounts receive the Founder-approved free entitlement.</li>
+      <li>The release gateway validates the account, subscription, device policy, requested app version and one-time QR grant before releasing any file.</li>
+    </ol>
+    <p class="fine">Knowing this webpage address is never sufficient. A copied, expired or already-redeemed QR grant must not unlock another download. APK and checksum bytes must be served only through the authenticated private release gateway.</p>
+  </section>
+
+  <section class="panel">
+    <h2>How the protected release flow will work</h2>
+    <ol>
+      <li>Open the AERIAL X Release Centre by scanning the download QR.</li>
+      <li>Authenticate with the AERIAL X account flow.</li>
+      <li>The PC-hosted release service checks Founder status or active paid LINK entitlement.</li>
+      <li>The service verifies the phone's compatibility and consumes the short-lived, single-use grant.</li>
+      <li>Only then does it stream the requested APK and its matching SHA-256 checksum.</li>
+    </ol>
+    <p class="fine">Installation QR, phone-pairing QR, file-transfer QR and Wi-Fi QR remain separate credentials with separate purposes.</p>
+  </section>
+
+  <footer>AERIAL X · Release catalogue · No direct APK links · No public file bucket</footer>
+</main>
+</body>
+</html>
