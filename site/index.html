@@ -144,8 +144,8 @@
           <p>The Android package currently declares Android 8.0 (API 26) as its minimum platform. Actual device support also depends on the Android ABI and hardware features available on the phone.</p>
           <div class="specs">
             <div class="spec"><small>Operating system</small><strong>Android 8.0+</strong><em>API 26+ · Android 7.1 and below are not supported</em></div>
-            <div class="spec"><small>CPU model / speed</small><strong>No fixed floor declared</strong><em>No GHz or named CPU minimum in the build settings</em></div>
-            <div class="spec"><small>CPU architecture</small><strong>ABI compatibility</strong><em>Must match the native libraries in the release package</em></div>
+            <div class="spec"><small>CPU model / speed</small><strong>No enforced GHz floor</strong><em>Recommended: 4+ CPU cores; modern Cortex-A53/A55-class or better. This is guidance, not a chipset whitelist.</em></div>
+            <div class="spec"><small>CPU architecture</small><strong>ARM64 preferred</strong><em>arm64-v8a preferred; armeabi-v7a also packaged; x86_64 package included for compatible Android environments</em></div>
             <div class="spec"><small>Storage</small><strong>Keep free space available</strong><em>Installer and optional model files use additional storage</em></div>
             <div class="spec"><small>Device RAM</small><strong>4 GB minimum</strong><em>Below 4 GB is outside the supported phone profile; installer-side RAM rejection is not verified in this build</em></div>
           </div>
@@ -170,24 +170,24 @@
           </div>
 
           <div class="section-tag" style="margin-top:22px">CPU / CHIPSET FAMILY EXAMPLES</div>
-          <p class="small">The examples below help identify a phone’s processor family. They are not a certification that every listed phone has passed a physical test. Android version, packaged ABI, memory and device firmware remain the actual compatibility checks; CPU clock speed alone does not determine support.</p>
+          <p class="small">These are examples of known processors from each family, not a tested whitelist. The actual compatibility gate is Android 8.0/API 26+, at least 4 GB phone RAM, and an ABI contained in this APK. Prefer a modern 64-bit ARMv8-A chipset; a 4-core CPU is a practical lower recommendation and 8 cores are preferable. There is no enforced GHz threshold in the current APK, and clock speed alone does not prove compatibility.</p>
           <div class="cpu-groups">
             <article class="cpu-band">
               <h3>Snapdragon · Qualcomm</h3>
               <ul>
-                <li>Snapdragon 8 Elite Gen 5</li><li>Snapdragon 8 Elite</li><li>Snapdragon 8 Gen 3</li><li>Snapdragon 8 Gen 2</li><li>Snapdragon 8 Gen 1</li><li>Snapdragon 888</li><li>Snapdragon 870</li><li>Snapdragon 865</li><li>Snapdragon 7+ Gen 3</li><li>Snapdragon 7 Gen 3</li><li>Snapdragon 7s Gen 3</li><li>Snapdragon 6 Gen 1</li>
+                <li>Snapdragon 8 Elite Gen 5</li><li>Snapdragon 8 Gen 5</li><li>Snapdragon 8 Elite</li><li>Snapdragon 8 Gen 3</li><li>Snapdragon 8 Gen 2</li><li>Snapdragon 8 Gen 1</li><li>Snapdragon 888</li><li>Snapdragon 870</li><li>Snapdragon 865</li><li>Snapdragon 8s Gen 3</li><li>Snapdragon 7+ Gen 3</li><li>Snapdragon 7 Gen 3</li><li>Snapdragon 7s Gen 3</li><li>Snapdragon 7+ Gen 2</li><li>Snapdragon 7 Gen 1</li><li>Snapdragon 782G</li><li>Snapdragon 778G</li><li>Snapdragon 6 Gen 5</li><li>Snapdragon 6s Gen 4</li><li>Snapdragon 6 Gen 1</li><li>Snapdragon 695</li><li>Snapdragon 685</li><li>Snapdragon 4 Gen 5</li><li>Snapdragon 4 Gen 4</li>
               </ul>
             </article>
             <article class="cpu-band">
               <h3>Dimensity / Helio · MediaTek</h3>
               <ul>
-                <li>Dimensity 9600 Pro</li><li>Dimensity 9600M</li><li>Dimensity 9500</li><li>Dimensity 9400+</li><li>Dimensity 9400</li><li>Dimensity 9300</li><li>Dimensity 9200+</li><li>Dimensity 8400</li><li>Dimensity 8300</li><li>Dimensity 8200</li><li>Helio G200</li><li>Helio G100</li><li>Helio G99</li>
+                <li>Dimensity 9600 Pro</li><li>Dimensity 9600M</li><li>Dimensity 9500</li><li>Dimensity 9400+</li><li>Dimensity 9400</li><li>Dimensity 9300+</li><li>Dimensity 9300</li><li>Dimensity 9200+</li><li>Dimensity 9200</li><li>Dimensity 9000+</li><li>Dimensity 9000</li><li>Dimensity 8550</li><li>Dimensity 8500</li><li>Dimensity 8450</li><li>Dimensity 8400</li><li>Dimensity 8350</li><li>Dimensity 8300</li><li>Dimensity 8250</li><li>Dimensity 8200</li><li>Dimensity 8100</li><li>Dimensity 8050</li><li>Dimensity 8000</li><li>Dimensity 7550</li><li>Dimensity 7500</li><li>Dimensity 7450</li><li>Dimensity 7400</li><li>Dimensity 7350</li><li>Dimensity 7300</li><li>Dimensity 7200</li><li>Dimensity 7100</li><li>Dimensity 7050</li><li>Dimensity 7030</li><li>Dimensity 7025</li><li>Dimensity 7020</li><li>Dimensity 6500</li><li>Dimensity 6400</li><li>Dimensity 6300</li><li>Dimensity 6100+</li><li>Helio G200</li><li>Helio G100</li><li>Helio G99+</li><li>Helio G99</li><li>Helio G92</li><li>Helio G91</li><li>Helio G81</li><li>Helio G80</li><li>Helio G70</li><li>Helio G50</li><li>Helio G36</li><li>Helio G35</li><li>Helio G25</li><li>Helio P95</li><li>Helio P90</li><li>Helio P70</li>
               </ul>
             </article>
             <article class="cpu-band">
               <h3>Exynos · Samsung</h3>
               <ul>
-                <li>Exynos 2700</li><li>Exynos 2600</li><li>Exynos 2500</li><li>Exynos 2400</li><li>Exynos 2300</li><li>Exynos 2200</li><li>Exynos 2100</li><li>Exynos 1680</li><li>Exynos 1580</li><li>Exynos 1480</li><li>Exynos 1380</li><li>Exynos 1330</li><li>Exynos 1280</li>
+                <li>Exynos 2600</li><li>Exynos 2500</li><li>Exynos 1680</li><li>Exynos 1580</li><li>Exynos 1480</li><li>Exynos 2400</li><li>Exynos 1380</li><li>Exynos 1330</li><li>Exynos 2200</li><li>Exynos 1280</li><li>Exynos 2100</li><li>Exynos 1080</li><li>Exynos 990</li><li>Exynos 9825</li><li>Exynos 9820</li><li>Exynos 9810</li><li>Exynos 980</li><li>Exynos 9611</li><li>Exynos 9610</li><li>Exynos 9609</li><li>Exynos 880</li><li>Exynos 850</li><li>Exynos 7904</li><li>Exynos 7885</li><li>Exynos 8895</li><li>Exynos 8890</li><li>Exynos 7870</li>
               </ul>
             </article>
             <article class="cpu-band">
@@ -195,12 +195,12 @@
               <ul>
                 <li>Tensor G6</li><li>Tensor G5</li><li>Tensor G4</li><li>Tensor G3</li><li>Tensor G2</li><li>Tensor G1</li>
               </ul>
-              <p class="cpu-note">Six distinct Google Tensor generations are listed (G1–G6). Google currently documents six; this family is not padded with invented model names.</p>
+              <p class="cpu-note">Google's public Tensor smartphone range currently has six generations (G1–G6). A longer list would repeat the same SoCs under different phone names, so no fake chipset names are added.</p>
             </article>
             <article class="cpu-band">
               <h3>Unisoc</h3>
               <ul>
-                <li>T9300</li><li>T9100</li><li>T8300</li><li>T8200</li><li>T8100</li><li>T7500</li><li>T7300</li><li>T7280</li><li>T7255</li><li>T7250</li><li>T7225</li><li>T7200</li><li>SC9863A</li><li>SC9832E</li>
+                <li>T9300</li><li>T8300</li><li>T820 / T9100</li><li>T760 / T8100</li><li>T770 / T7520</li><li>T7300</li><li>T620 / T7280</li><li>T619</li><li>T618</li><li>T616 / T7255</li><li>T615 / T7250</li><li>T612 / T7225</li><li>T610</li><li>T606 / T7200</li><li>T700</li><li>T310</li><li>SC9863A</li><li>SC9832E</li>
               </ul>
             </article>
           </div>
@@ -228,6 +228,18 @@
           </div>
           <p class="small">These are the current CHASE model target requirements, not a claim that all phones with 6 GB RAM will deliver the same speed.</p>
           <div class="validation-note"><b>Desktop dependency:</b> CHASE requires the AERIAL X desktop application and its authenticated Companion services. AERIAL X LINK is the phone companion and cannot run the CHASE model by itself. The optional model is separate from the base APK; its size must be confirmed before a model download is offered.</div>
+          <div class="section-tag" style="margin-top:24px">DESKTOP HOST / SELF-HOSTED SUPABASE</div>
+          <p class="small">AERIAL X LINK pairs with the desktop Companion Workspace. CHASE and the self-hosted release service need a separate desktop host. These are Windows/Docker deployment requirements, not Android phone requirements.</p>
+          <div class="specs">
+            <div class="spec"><small>Windows host</small><strong>Supported Windows release</strong><em>Current Docker guidance lists Windows 10 Pro/Enterprise/Education 22H2 or Windows 11 23H2+; prefer a currently serviced Windows release</em></div>
+            <div class="spec"><small>Container runtime</small><strong>Docker Desktop + WSL 2</strong><em>WSL 2.1.5+, 64-bit CPU, virtualization and SLAT enabled</em></div>
+            <div class="spec"><small>System RAM</small><strong>8 GB minimum on Windows</strong><em>16 GB+ recommended when AERIAL X desktop and Supabase run together</em></div>
+            <div class="spec"><small>CPU</small><strong>2 cores minimum</strong><em>4+ cores recommended for a responsive full stack</em></div>
+            <div class="spec"><small>SSD capacity</small><strong>40 GB minimum</strong><em>80 GB+ free SSD space recommended for images, database and backups</em></div>
+            <div class="spec"><small>Linux Supabase baseline</small><strong>4 GB RAM / 2 cores</strong><em>Supabase's stack minimum on its own; Windows Docker host requirements are higher</em></div>
+          </div>
+          <div class="validation-note"><b>Host compatibility rule:</b> 4 GB Windows PCs, unsupported Windows builds, and systems without WSL 2/Docker are not supported for the full self-hosted Supabase stack. AERIAL X LINK alone is not a substitute for this desktop service.</div>
+
         </section>
       </div>
 
