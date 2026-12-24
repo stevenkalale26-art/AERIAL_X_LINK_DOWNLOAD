@@ -3,118 +3,184 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090b13">
-  <meta name="description" content="AERIAL X Web — official application releases and customer downloads.">
+  <meta name="theme-color" content="#090a0d">
+  <meta name="description" content="AERIAL X — official release information, compatibility and secure customer access.">
   <meta name="robots" content="index,follow">
-  <title>AERIAL X Web | Release Centre</title>
+  <title>AERIAL X | Official Release Centre</title>
   <style>
-    :root{color-scheme:dark;--bg:#080a12;--ink:#f7f8fc;--muted:#aeb8ca;--line:#ffffff20;--glass:#ffffff0d;--red:#f02c50;--red2:#a81434;--gold:#ffd58a;--mint:#9de8c1}
+    :root{color-scheme:dark;--bg:#090a0d;--panel:#11141a;--panel2:#171b23;--ink:#f5f3f1;--muted:#a4a9b2;--line:#ffffff18;--red:#f0445e;--red2:#a91e39;--gold:#e5bd78;--green:#9fd5b5;--max:1180px}
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
-    body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 12% 4%,#67203b88 0,transparent 38%),radial-gradient(ellipse at 92% 24%,#173c5980 0,transparent 34%),linear-gradient(145deg,#090b14,#111522 52%,#090b13);background-attachment:fixed}
-    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,#000,transparent 88%)}
-    .shell{width:min(1120px,calc(100% - 40px));margin:0 auto;padding:26px 0 64px;position:relative}
-    .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 4px 22px}
-    .brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.12em}
-    .brand-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#fa3155,#86132d);box-shadow:0 8px 26px #ec23464d;font-size:1.1rem}
-    .top-tag{font-size:.76rem;color:#f4b7c4;letter-spacing:.16em;text-transform:uppercase}
-    .hero{padding:clamp(28px,6vw,72px) clamp(18px,5vw,54px);text-align:center;border:1px solid #ffffff24;border-radius:30px;background:linear-gradient(135deg,#ffffff18,#ffffff08 55%,#e52d4d0d);backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%);box-shadow:0 28px 90px #0007,inset 0 1px #ffffff20;overflow:hidden;position:relative}
-    .hero:after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;right:-170px;top:-210px;background:#e92c5130;filter:blur(14px);pointer-events:none}
-    .eyebrow{color:#ff9eaf;font-size:.75rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
-    h1{font-size:clamp(2.25rem,7vw,5rem);line-height:1.04;letter-spacing:.035em;margin:14px 0 18px}
-    .gradient{background:linear-gradient(100deg,#fff 15%,#ffb6c4 55%,#f04465);background-clip:text;-webkit-background-clip:text;color:transparent}
-    .lead{max-width:710px;margin:0 auto;color:#c2cada;font-size:clamp(1rem,2vw,1.14rem)}
-    .hero-foot{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:28px}
-    .chip{padding:8px 13px;border:1px solid #ffffff24;border-radius:999px;background:#ffffff0c;color:#dce3ef;font-size:.82rem}
-    .layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:18px;margin-top:20px;align-items:stretch}
-    .glass{min-width:0;padding:clamp(20px,3vw,30px);border:1px solid #ffffff20;border-radius:24px;background:linear-gradient(145deg,#ffffff15,#ffffff08 58%,#ffffff05);backdrop-filter:blur(20px) saturate(135%);-webkit-backdrop-filter:blur(20px) saturate(135%);box-shadow:0 18px 52px #0005,inset 0 1px #ffffff17}
-    .glass h2{font-size:1.15rem;margin:0 0 14px;letter-spacing:.01em}
-    .release-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap}
-    .release-name{font-size:1.35rem;font-weight:850;line-height:1.3}
-    .version{color:var(--muted);font-size:.9rem;margin-top:5px}
-    .status{display:flex;gap:13px;align-items:flex-start;margin-top:22px;padding:16px;border:1px solid #e9b85c55;border-radius:17px;background:linear-gradient(120deg,#9a6a1b26,#ffffff08)}
-    .status-dot{width:10px;height:10px;flex:none;border-radius:50%;margin-top:8px;background:var(--gold);box-shadow:0 0 18px #ffd58a88}
-    .status strong{display:block;color:#ffe4b2;margin-bottom:3px}
-    .status p{margin:0;color:#d6c7a8;font-size:.92rem}
-    .requirements{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
-    .requirement{min-width:0;padding:16px;border:1px solid #ffffff17;border-radius:16px;background:#070b1490}
-    .requirement b{display:block;font-size:.83rem;color:#b7c2d4;margin-bottom:5px}
-    .requirement span{font-size:1.05rem;font-weight:750;overflow-wrap:anywhere}
-    .small{color:var(--muted);font-size:.86rem;margin:14px 0 0}
-    .steps{list-style:none;padding:0;margin:0;display:grid;gap:13px}
-    .steps li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start;color:#d6ddea}
-    .num{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:#f02c5026;border:1px solid #f02c5055;color:#ff9cad;font-weight:850;font-size:.82rem}
-    .feature-list{display:grid;gap:10px}
-    .feature{padding:13px 14px;border:1px solid #ffffff17;border-radius:14px;background:#ffffff08;color:#d8dfeb}
-    .feature b{display:block;color:#fff;font-size:.91rem}
-    .feature span{font-size:.84rem;color:var(--muted)}
-    .footer{padding:26px 8px 0;text-align:center;color:#8995a9;font-size:.82rem}
-    @media(max-width:760px){.shell{width:min(100% - 24px,600px);padding-top:12px}.layout{grid-template-columns:1fr}.topbar{padding-bottom:14px}.hero{border-radius:23px}.glass{border-radius:20px}}
-    @media(max-width:420px){.requirements{grid-template-columns:1fr}.top-tag{font-size:.65rem}.brand{letter-spacing:.08em}.shell{width:calc(100% - 20px)}}
+    body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 Inter,"Segoe UI",system-ui,sans-serif}
+    a{color:inherit}
+    .frame{width:min(var(--max),calc(100% - 48px));margin:auto}
+    .bar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:13px;font-size:.92rem;font-weight:850;letter-spacing:.19em}
+    .mark{height:38px;width:38px;display:grid;place-items:center;border:1px solid #ff7185a1;color:#fff;border-radius:11px;background:linear-gradient(140deg,#cc3049,#6f192c);font-weight:900;font-size:1.1rem;box-shadow:0 8px 26px #b3203d30}
+    .nav{display:flex;gap:26px;color:#c4c7ce;font-size:.83rem}
+    .nav a{text-decoration:none}.nav a:hover{color:#fff}
+    .top-status{display:flex;align-items:center;gap:9px;color:#d6c4a5;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px #e5bd7866}
+    .hero{padding:78px 0 64px;display:grid;grid-template-columns:minmax(0,1.28fr) minmax(270px,.72fr);gap:52px;align-items:end}
+    .kicker{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#f58b9c;font-weight:800}
+    h1{font-size:clamp(3.4rem,8vw,7rem);letter-spacing:-.075em;line-height:.9;margin:20px 0 24px;font-weight:850}
+    h1 span{color:var(--red)}
+    .intro{max-width:690px;margin:0;color:#c1c5ce;font-size:clamp(1rem,1.7vw,1.18rem);line-height:1.75}
+    .hero-side{border-left:1px solid #fa6d824a;padding:4px 0 4px 24px}
+    .hero-side .label{font-size:.68rem;color:#939aa7;letter-spacing:.15em;text-transform:uppercase}
+    .hero-side strong{display:block;font-size:1.18rem;margin:8px 0 7px}
+    .hero-side p{color:var(--muted);font-size:.88rem;margin:0}
+    .release{display:grid;grid-template-columns:1.05fr .95fr;border:1px solid var(--line);background:linear-gradient(110deg,#151820,#101217);border-radius:18px;overflow:hidden}
+    .release-main{padding:32px 34px}
+    .release-aside{padding:32px;border-left:1px solid var(--line);background:#ffffff04}
+    .section-tag{color:#f58b9c;font-size:.69rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800}
+    h2{font-size:1.28rem;letter-spacing:-.025em;margin:7px 0 17px}
+    .release-name{font-size:1.78rem;line-height:1.18;letter-spacing:-.04em;font-weight:800;margin:12px 0 6px}
+    .release-version{color:#aeb5c0;font-size:.87rem}
+    .pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+    .pill{border:1px solid #ffffff20;border-radius:999px;padding:6px 10px;color:#d3d7df;font-size:.74rem}
+    .download-state{margin-top:20px;padding:17px 18px;border-left:3px solid var(--gold);background:#d9ad6020;color:#ead9b9}
+    .download-state b{display:block;color:#f5dfb8;margin-bottom:4px;font-size:.91rem}
+    .download-state p{margin:0;color:#cbbd9e;font-size:.85rem}
+    .disabled-link{display:inline-flex;margin-top:16px;padding:11px 16px;border:1px solid #ffffff26;border-radius:7px;color:#7e8692;font-size:.81rem;text-decoration:none;cursor:not-allowed}
+    .small{font-size:.82rem;color:var(--muted);margin:13px 0 0}
+    .meta-list{display:grid;gap:0}
+    .meta{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.87rem}
+    .meta:last-child{border:0}
+    .meta span:first-child{color:#929aa7}.meta strong{text-align:right;font-weight:700}
+    .lower{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+    .panel{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:27px 29px;min-width:0}
+    .panel p{color:#b3bac5;margin:0 0 12px;font-size:.9rem}
+    .specs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:18px}
+    .spec{background:#11151c;padding:15px 16px;min-height:88px}
+    .spec small{display:block;color:#8e97a5;font-size:.7rem;text-transform:uppercase;letter-spacing:.13em;margin-bottom:7px}
+    .spec strong{font-size:1rem;font-weight:750}
+    .spec em{display:block;color:#9da5b2;font-size:.76rem;font-style:normal;margin-top:3px}
+    .capabilities{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 38px}
+    .cap{border-top:2px solid #e34a61;padding:16px 17px;background:#11141a}
+    .cap small{color:#f58b9c;letter-spacing:.13em;font-size:.67rem;font-weight:800}
+    .cap b{display:block;margin:7px 0 5px;font-size:.95rem}
+    .cap p{color:#9ea6b2;margin:0;font-size:.8rem}
+    .steps{counter-reset:step;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 56px}
+    .step{counter-increment:step;border-top:1px solid #ffffff2a;padding:16px 4px 0}
+    .step:before{content:"0" counter(step);display:block;color:#f17c90;font-size:.73rem;font-weight:850;letter-spacing:.14em;margin-bottom:11px}
+    .step b{display:block;font-size:.88rem;margin-bottom:5px}
+    .step p{margin:0;color:#9fa6b2;font-size:.8rem}
+    .foot{border-top:1px solid var(--line);padding:23px 0 35px;color:#7e8794;font-size:.78rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    @media(max-width:820px){.hero{grid-template-columns:1fr;gap:28px;padding:56px 0 42px}.hero-side{max-width:540px}.release{grid-template-columns:1fr}.release-aside{border-left:0;border-top:1px solid var(--line)}.capabilities{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}}
+    @media(max-width:600px){.frame{width:calc(100% - 28px)}.bar{height:68px}.nav{display:none}.top-status{font-size:.65rem}.hero{padding-top:47px}h1{font-size:clamp(3.3rem,17vw,5rem)}.release-main,.release-aside,.panel{padding:22px 19px}.lower{grid-template-columns:1fr}.capabilities{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.specs{grid-template-columns:1fr 1fr}.foot{display:block}.foot span{display:block;margin:5px 0}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-    @supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.hero,.glass{background:#151b29f5}}
   </style>
 </head>
 <body>
-  <div class="shell">
-    <nav class="topbar" aria-label="AERIAL X">
-      <div class="brand"><span class="brand-mark" aria-hidden="true">X</span><span>AERIAL X</span></div>
-      <div class="top-tag">AERIAL X Web</div>
-    </nav>
-    <header class="hero">
-      <div class="eyebrow">Official digital release platform</div>
-      <h1><span class="gradient">AERIAL X</span><br>Release Centre</h1>
-      <p class="lead">Your secure destination for AERIAL X applications, release information and customer downloads — presented in one clean, connected experience.</p>
-      <div class="hero-foot"><span class="chip">Official releases</span><span class="chip">Secure customer access</span><span class="chip">Mobile ready</span></div>
+  <div class="frame">
+    <header class="bar">
+      <a class="brand" href="#" aria-label="AERIAL X home"><span class="mark">X</span><span>AERIAL X</span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#release">Release</a><a href="#compatibility">Compatibility</a><a href="#capabilities">Capabilities</a><a href="#access">Access</a>
+      </nav>
+      <div class="top-status"><i class="dot"></i> Release service status</div>
     </header>
 
-    <div class="layout">
-      <section class="glass">
-        <h2>Latest release</h2>
-        <div class="release-head">
-          <div><div class="release-name">AERIAL X LINK for Android</div><div class="version">Version 1.1.0 · Build 101</div></div>
-          <span class="chip">Release preview</span>
+    <main>
+      <section class="hero">
+        <div>
+          <div class="kicker">AERIAL X · Official software distribution</div>
+          <h1>Built to<br>work <span>together.</span></h1>
+          <p class="intro">AERIAL X LINK connects your Android device with the AERIAL X desktop Companion Workspace. Pair devices deliberately, move files with integrity checks, and keep important actions visible and under your control.</p>
         </div>
-        <div class="status" role="status" aria-live="polite">
-          <span class="status-dot" aria-hidden="true"></span>
-          <div><strong>Customer downloads are temporarily unavailable</strong><p>The secure download service is not connected yet. This page currently provides release information only; no installation file is being served.</p></div>
-        </div>
-        <p class="small">When the secure service is online, eligible customers will be able to continue through the protected download flow from this page.</p>
+        <aside class="hero-side">
+          <div class="label">Distribution centre</div>
+          <strong>One official place for releases.</strong>
+          <p>Release details, platform requirements and customer access information. This page does not expose private build files or transfer credentials.</p>
+        </aside>
       </section>
 
-      <section class="glass">
-        <h2>Compatibility</h2>
-        <div class="requirements">
-          <div class="requirement"><b>Android</b><span>8.0 or later</span></div>
-          <div class="requirement"><b>Physical memory</b><span>6 GB minimum</span></div>
-          <div class="requirement"><b>Free storage</b><span>800 MB+</span></div>
-          <div class="requirement"><b>Package</b><span>Android app</span></div>
+      <section class="release" id="release" aria-labelledby="release-heading">
+        <div class="release-main">
+          <div class="section-tag">Current release · Android companion</div>
+          <div class="release-name" id="release-heading">AERIAL X LINK</div>
+          <div class="release-version">Version 1.1.0 <span aria-hidden="true">/</span> Build 101</div>
+          <div class="pill-row"><span class="pill">Android</span><span class="pill">API 26+</span><span class="pill">HTTPS transport</span><span class="pill">Owner-approved pairing</span></div>
+          <div class="download-state" role="status" aria-live="polite">
+            <b>Protected download service is not active yet</b>
+            <p>The release page is live, but customer authentication, entitlement checks and private file delivery have not been connected. No APK is being served from this public page.</p>
+          </div>
+          <span class="disabled-link" aria-disabled="true">Downloads unavailable until service activation</span>
+          <p class="small">We will only enable the download control after the server validates the customer account, release entitlement and device compatibility.</p>
         </div>
-        <p class="small">The optional CHASE on-device model needs additional storage. Device compatibility is checked by the app and release service, not by this public information page.</p>
+        <aside class="release-aside">
+          <div class="section-tag">Release details</div>
+          <h2>Build information</h2>
+          <div class="meta-list">
+            <div class="meta"><span>Product</span><strong>AERIAL X LINK</strong></div>
+            <div class="meta"><span>Version</span><strong>1.1.0</strong></div>
+            <div class="meta"><span>Build number</span><strong>101</strong></div>
+            <div class="meta"><span>Package</span><strong>com.aerialx.link</strong></div>
+            <div class="meta"><span>Minimum Android</span><strong>8.0 · API 26</strong></div>
+            <div class="meta"><span>Target Android API</span><strong>35</strong></div>
+          </div>
+        </aside>
       </section>
-    </div>
 
-    <div class="layout">
-      <section class="glass">
-        <h2>Protected customer access</h2>
-        <ol class="steps">
-          <li><span class="num">01</span><span>Open the release page using the current AERIAL X installation QR.</span></li>
-          <li><span class="num">02</span><span>Continue with your verified AERIAL X Customer Account.</span></li>
-          <li><span class="num">03</span><span>The secure service checks access and device compatibility.</span></li>
-          <li><span class="num">04</span><span>If approved, the service provides the requested release securely.</span></li>
-        </ol>
-      </section>
-      <section class="glass">
-        <h2>Connected Companion tools</h2>
-        <div class="feature-list">
-          <div class="feature"><b>Dynamic file-transfer QR</b><span>Generated inside Companion Workspace for an approved transfer.</span></div>
-          <div class="feature"><b>Wi-Fi connection QR</b><span>A separate QR for joining the selected local network.</span></div>
-          <div class="feature"><b>Phone-pairing QR</b><span>Separate from installation and transfer credentials.</span></div>
+      <div class="lower">
+        <section class="panel" id="compatibility">
+          <div class="section-tag">01 / Device compatibility</div>
+          <h2>Check the platform first.</h2>
+          <p>The Android package currently declares Android 8.0 (API 26) as its minimum platform. Actual device support also depends on the Android ABI and hardware features available on the phone.</p>
+          <div class="specs">
+            <div class="spec"><small>Operating system</small><strong>Android 8.0+</strong><em>API level 26 or later</em></div>
+            <div class="spec"><small>CPU model / speed</small><strong>No fixed floor declared</strong><em>No GHz or named CPU minimum in the build settings</em></div>
+            <div class="spec"><small>CPU architecture</small><strong>ABI compatibility</strong><em>Must match the native libraries in the release package</em></div>
+            <div class="spec"><small>Storage</small><strong>Keep free space available</strong><em>Installer and optional model files use additional storage</em></div>
+          </div>
+          <p class="small">The package configuration does not currently enforce a particular CPU model, core count or clock speed. We will publish the exact supported ABI list with a verified release artifact.</p>
+        </section>
+
+        <section class="panel">
+          <div class="section-tag">02 / Optional on-device AI</div>
+          <h2>CHASE hardware profile.</h2>
+          <p>CHASE’s optional local language model is a separate capability from the core companion app. A device may run the companion features without being suitable for the on-device model.</p>
+          <div class="specs">
+            <div class="spec"><small>Total device RAM</small><strong>6 GB or more</strong><em>Recommended model profile</em></div>
+            <div class="spec"><small>Available RAM</small><strong>2 GB or more</strong><em>Free memory before loading the model</em></div>
+            <div class="spec"><small>Compute</small><strong>Android-compatible CPU</strong><em>Actual inference speed varies by chipset</em></div>
+            <div class="spec"><small>Model</small><strong>Optional download</strong><em>Not bundled into the base installer</em></div>
+          </div>
+          <p class="small">These are the current CHASE model target requirements, not a claim that all phones with 6 GB RAM will deliver the same speed.</p>
+        </section>
+      </div>
+
+      <section id="capabilities">
+        <div class="section-tag">03 / Product capabilities</div>
+        <h2>Designed around clear device control.</h2>
+        <div class="capabilities">
+          <article class="cap"><small>01 · PAIRING</small><b>Temporary device pairing</b><p>Separate one-use pairing QR with expiry and verified account access.</p></article>
+          <article class="cap"><small>02 · FILES</small><b>Two-way file exchange</b><p>PC-to-phone and phone-to-PC transfers with integrity checks and owner approval.</p></article>
+          <article class="cap"><small>03 · TRANSFER</small><b>Short-lived transfer QR</b><p>Distinct file-transfer grants, separate from install and pairing QR codes.</p></article>
+          <article class="cap"><small>04 · SECURITY</small><b>Protected connections</b><p>HTTPS transport, certificate pinning and device-scoped permissions.</p></article>
+          <article class="cap"><small>05 · WORKSPACES</small><b>Account-aware workspaces</b><p>Workspace access follows the verified AERIAL X session and its permissions.</p></article>
+          <article class="cap"><small>06 · VOICE</small><b>Foreground voice tools</b><p>Visible user actions and operating-system permission prompts are required.</p></article>
         </div>
-        <p class="small">These Companion QR codes are created in the desktop app, not on this public catalogue page.</p>
       </section>
-    </div>
-    <footer class="footer">AERIAL X Web · Official release information · Secure downloads will appear here when available</footer>
+
+      <section id="access">
+        <div class="section-tag">04 / Customer access</div>
+        <h2>How protected downloads will work.</h2>
+        <div class="steps">
+          <div class="step"><b>Verify your account</b><p>Sign in through the official AERIAL X identity service.</p></div>
+          <div class="step"><b>Check release access</b><p>The server validates plan entitlement and release availability.</p></div>
+          <div class="step"><b>Check your device</b><p>Platform, architecture and release compatibility are checked.</p></div>
+          <div class="step"><b>Receive a secure grant</b><p>A short-lived protected download is issued only after approval.</p></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>AERIAL X · Official Release Centre</span>
+      <span>Version information is published separately from private installation files.</span>
+      <span>© 2026 AERIAL X</span>
+    </footer>
   </div>
 </body>
 </html>
