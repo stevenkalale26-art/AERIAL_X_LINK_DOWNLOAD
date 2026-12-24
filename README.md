@@ -1,61 +1,59 @@
-# AERIAL X — Secure Release Centre
+# AERIAL X Web — Secure Release Centre
 
-Permanent public-facing catalogue for AERIAL X applications and versions.
+Public-facing AERIAL X release catalogue.
 
-Website URL (when GitHub Pages deployment is enabled):
+Website:
 https://stevenkalale26-art.github.io/AERIAL_X_LINK_DOWNLOAD/
 
 ## Repository boundary
 
-This repository contains the release catalogue website only. It must not contain:
+This repository contains the static public catalogue only. It must never contain:
 - APKs, checksums, signing keys, certificates or release files
-- AERIAL X account records, session tokens, payment records or entitlement data
-- Supabase service-role keys, JWT signing keys, database passwords or other secrets
+- Customer records, session tokens, payment records or entitlement data
+- Service-role keys, JWT signing keys, database passwords or other secrets
 
-The Android application source remains in the separate private `AERIAL_X_LINK` repository. The application source repository must remain private.
+The Android application source remains in its separate private repository.
 
-## Release access policy
+## Customer download policy
 
-The catalogue URL is public. The APK and checksum are not public assets.
+The catalogue is public. Installation files are not public assets.
 
-A download must be denied unless all conditions pass:
-1. A current, server-issued, short-lived, single-use QR grant is presented.
-2. The user authenticates against the existing AERIAL X account authority.
-3. The account is verified and belongs to the correct tenant.
-4. A normal account has an active paid subscription and the LINK entitlement.
-5. A Founder account has the Founder free entitlement.
-6. The requested application version is published and the device passes its compatibility policy.
-7. The grant is atomically consumed before the protected file is streamed.
+A download is allowed only after the private release service validates:
+1. A current, server-issued, short-lived, single-use QR grant.
+2. A verified AERIAL X Customer Account.
+3. The account's current access entitlement.
+4. The requested published version and device compatibility policy.
+5. Atomic one-time grant redemption before the protected file is streamed.
 
-A page URL, guessed release URL, stale QR, reused QR, direct Storage path, unauthenticated request or unentitled account must never return APK or checksum bytes.
+A page address, guessed release URL, stale QR, reused QR, direct storage path or unauthenticated request must never return APK or checksum bytes.
 
-Do not put release files in this repository's Pages artefact, a public GitHub Release, or a public Storage bucket. The PC-hosted release gateway must stream the file from private storage after authorization. Store no service-role key, signing key, or database credential in browser JavaScript.
+Do not put release files in this repository's Pages artifact, a public GitHub Release, or a public storage bucket. The private release service must stream the file from protected storage after authorization. Never place service credentials or signing keys in browser JavaScript.
 
 ## AERIAL X LINK 1.1.0 compatibility policy
 
 - App version: 1.1.0 (version code 101).
 - Minimum Android version declared by the APK: Android 8.0 / API 26.
-- AERIAL X product policy: 6 GB physical RAM minimum.
+- Product compatibility policy: 6 GB physical RAM minimum.
 - At least 800 MB free storage for the optional CHASE on-device model download.
 - Current package type: debug/test build. A production release requires a separately signed build and verified release evidence.
 
-A normal mobile webpage cannot reliably read exact physical RAM. Browser memory hints are coarse and must not be treated as device proof. The private release gate must fail closed if it cannot validate the device requirement. The Android app must also re-check device compatibility before loading the on-device CHASE model.
+A normal mobile webpage cannot reliably read exact physical RAM. Browser memory hints are coarse and must not be treated as device proof. The private release service must fail closed if it cannot validate the device requirement. The Android app must also re-check device compatibility before loading the on-device CHASE model.
 
-## Required release architecture
+## Release architecture
 
-- Public page: static catalogue and release notes only.
-- PC: self-hosted Supabase Auth/Postgres/Storage/Edge Functions, or a deliberately reduced self-hosted stack with a documented capacity check.
-- Stage 2: remains authoritative for AERIAL X identity and Founder status.
-- Entitlements: normal users need current paid LINK entitlement; Founder is free.
-- Storage: private bucket only.
-- QR grant: high-entropy opaque nonce, account/version/expiry binding, one-time atomic redemption, rate limits, audit trail without secrets.
-- Download response: short-lived stream after the server has consumed the grant; no reusable public file URL.
-- Network: HTTPS only; no public Postgres, Docker API, Studio, or admin ports. Expose only the reverse-proxied release endpoint with explicit firewall allow rules.
+- Public page: static catalogue and release information only.
+- Private service: customer authentication, entitlement checks, compatibility checks, QR grant issuance and redemption, rate limits and audit records.
+- Storage: protected private storage only.
+- QR grant: high-entropy opaque nonce, bound to the customer, version and expiry; one-time atomic redemption.
+- Download response: short-lived stream after the server has consumed the grant.
+- Network: HTTPS only; do not expose database, container, admin or storage management ports publicly.
 
-Self-hosting Supabase is a PC deployment, not a managed Supabase project. Do not deploy secrets to hosted GitHub Pages or GitHub Actions. The PC deployment and public URL must be connected and tested before downloads are enabled.
+Never deploy secrets to hosted GitHub Pages or GitHub Actions. Connect and test the private release service before enabling downloads.
+
+## Companion QR purposes
+
+Installation, phone pairing, file transfer and Wi-Fi connection use separate QR flows and separate validation. Transfer and Wi-Fi QR codes are generated in Companion Workspace, not by this public catalogue.
 
 ## Current deployment status
 
-The catalogue source has been changed to remove direct APK and checksum links. The page intentionally shows downloads as locked while the PC-hosted release gateway is not deployed and tested. This is a fail-closed state, not a claim that authenticated downloads are already working.
-
-The Pages workflow deploys the `site/` directory from `main`. Verify the resulting Pages deployment and URL before distributing a QR code.
+The catalogue intentionally shows downloads as unavailable while the private release service is not connected and tested. No APK or checksum is published here. This is a fail-closed state, not a claim that protected downloads are already operational.
