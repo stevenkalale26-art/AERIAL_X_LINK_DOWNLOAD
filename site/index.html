@@ -143,10 +143,11 @@
           <h2>Check the platform first.</h2>
           <p>The Android package currently declares Android 8.0 (API 26) as its minimum platform. Actual device support also depends on the Android ABI and hardware features available on the phone.</p>
           <div class="specs">
-            <div class="spec"><small>Operating system</small><strong>Android 8.0+</strong><em>API level 26 or later</em></div>
+            <div class="spec"><small>Operating system</small><strong>Android 8.0+</strong><em>API 26+ · Android 7.1 and below are not supported</em></div>
             <div class="spec"><small>CPU model / speed</small><strong>No fixed floor declared</strong><em>No GHz or named CPU minimum in the build settings</em></div>
             <div class="spec"><small>CPU architecture</small><strong>ABI compatibility</strong><em>Must match the native libraries in the release package</em></div>
             <div class="spec"><small>Storage</small><strong>Keep free space available</strong><em>Installer and optional model files use additional storage</em></div>
+            <div class="spec"><small>Device RAM</small><strong>4 GB minimum</strong><em>Below 4 GB is outside the supported phone profile; installer-side RAM rejection is not verified in this build</em></div>
           </div>
           <p class="small">The package configuration does not currently enforce a particular CPU model, core count or clock speed. We will publish the exact supported ABI list with a verified release artifact.</p>
 
@@ -192,9 +193,9 @@
             <article class="cpu-band">
               <h3>Tensor · Google</h3>
               <ul>
-                <li>Tensor G5</li><li>Tensor G4</li><li>Tensor G3</li><li>Tensor G2</li><li>Tensor G1</li>
+                <li>Tensor G6</li><li>Tensor G5</li><li>Tensor G4</li><li>Tensor G3</li><li>Tensor G2</li><li>Tensor G1</li>
               </ul>
-              <p class="cpu-note">Five distinct Tensor smartphone generations are listed here; no extra generations are invented to fill a ten-item list.</p>
+              <p class="cpu-note">Six distinct Google Tensor generations are listed (G1–G6). Google currently documents six; this family is not padded with invented model names.</p>
             </article>
             <article class="cpu-band">
               <h3>Unisoc</h3>
