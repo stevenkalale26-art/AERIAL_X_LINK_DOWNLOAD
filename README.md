@@ -32,12 +32,12 @@ Do not put release files in this repository's Pages artifact, a public GitHub Re
 ## AERIAL X LINK 1.1.0 compatibility policy
 
 - App version: 1.1.0 (version code 101).
-- Minimum Android version declared by the APK: Android 8.0 / API 26.
-- Product compatibility policy: 6 GB physical RAM minimum.
+- Minimum Android version declared by the current app build configuration: Android 10 / API 29.
+- AERIAL X LINK phone profile: 4 GB RAM minimum guidance. CHASE Core v1 is optional and recommends a 6 GB+ phone, with a 1–2 GB active model RAM target.
 - At least 800 MB free storage for the optional CHASE on-device model download.
 - Current package type: debug/test build. A production release requires a separately signed build and verified release evidence.
 
-A normal mobile webpage cannot reliably read exact physical RAM. Browser memory hints are coarse and must not be treated as device proof. The private release service must fail closed if it cannot validate the device requirement. The Android app must also re-check device compatibility before loading the on-device CHASE model.
+A normal mobile webpage cannot reliably read exact physical RAM. Browser memory hints are coarse and must not be treated as device proof. The private release service must fail closed if it cannot validate the device requirement. The Android app must also re-check device compatibility before loading the optional CHASE Core v1 model.
 
 ## Release architecture
 
