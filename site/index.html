@@ -115,7 +115,7 @@
           <div class="section-tag">Current release · Android companion</div>
           <div class="release-name" id="release-heading">AERIAL X LINK</div>
           <div class="release-version">Version 1.1.0 <span aria-hidden="true">/</span> Build 101</div>
-          <div class="pill-row"><span class="pill">Android</span><span class="pill">API 26+</span><span class="pill">HTTPS transport</span><span class="pill">Owner-approved pairing</span></div>
+          <div class="pill-row"><span class="pill">Android</span><span class="pill">API 29+</span><span class="pill">HTTPS transport</span><span class="pill">Owner-approved pairing</span></div>
           <div class="download-state" role="status" aria-live="polite">
             <b>Protected download service is not active yet</b>
             <p>The release page is live, but customer authentication, entitlement checks and private file delivery have not been connected. No APK is being served from this public page.</p>
@@ -131,7 +131,7 @@
             <div class="meta"><span>Version</span><strong>1.1.0</strong></div>
             <div class="meta"><span>Build number</span><strong>101</strong></div>
             <div class="meta"><span>Package</span><strong>com.aerialx.link</strong></div>
-            <div class="meta"><span>Minimum Android</span><strong>8.0 · API 26</strong></div>
+            <div class="meta"><span>Minimum Android</span><strong>8.0 · API 29</strong></div>
             <div class="meta"><span>Target Android API</span><strong>35</strong></div>
           </div>
         </aside>
@@ -141,9 +141,9 @@
         <section class="panel" id="compatibility">
           <div class="section-tag">01 / Device compatibility</div>
           <h2>Check the platform first.</h2>
-          <p>The Android package currently declares Android 8.0 (API 26) as its minimum platform. Actual device support also depends on the Android ABI and hardware features available on the phone.</p>
+          <p>The Android package declares Android 10 (API 29) as its minimum platform. Actual device support also depends on the Android ABI and hardware features available on the phone.</p>
           <div class="specs">
-            <div class="spec"><small>Operating system</small><strong>Android 8.0+</strong><em>API 26+ · Android 7.1 and below are not supported</em></div>
+            <div class="spec"><small>Operating system</small><strong>Android 10+</strong><em>API 29+ · Android 9 and below are not supported</em></div>
             <div class="spec"><small>CPU model / speed</small><strong>No enforced GHz floor</strong><em>Recommended: 4+ CPU cores; modern Cortex-A53/A55-class or better. This is guidance, not a chipset whitelist.</em></div>
             <div class="spec"><small>CPU architecture</small><strong>ARM64 preferred</strong><em>arm64-v8a preferred; armeabi-v7a also packaged; x86_64 package included for compatible Android environments</em></div>
             <div class="spec"><small>Storage</small><strong>Keep free space available</strong><em>Installer and optional model files use additional storage</em></div>
@@ -170,7 +170,7 @@
           </div>
 
           <div class="section-tag" style="margin-top:22px">CPU / CHIPSET FAMILY EXAMPLES</div>
-          <p class="small">These are examples of known processors from each family, not a tested whitelist. The actual compatibility gate is Android 8.0/API 26+, at least 4 GB phone RAM, and an ABI contained in this APK. Prefer a modern 64-bit ARMv8-A chipset; a 4-core CPU is a practical lower recommendation and 8 cores are preferable. There is no enforced GHz threshold in the current APK, and clock speed alone does not prove compatibility.</p>
+          <p class="small">These are examples of known processors from each family, not a tested whitelist. The actual compatibility gate is Android 10/API 29+, at least 4 GB phone RAM, and an ABI contained in this APK. Prefer a modern 64-bit ARMv8-A chipset; a 4-core CPU is a practical lower recommendation and 8 cores are preferable. There is no enforced GHz threshold in the current APK, and clock speed alone does not prove compatibility.</p>
           <div class="cpu-groups">
             <article class="cpu-band">
               <h3>Snapdragon · Qualcomm</h3>
@@ -218,11 +218,11 @@
 
         <section class="panel">
           <div class="section-tag">02 / Optional on-device AI</div>
-          <h2>CHASE hardware profile.</h2>
-          <p>CHASE’s optional local language model is a separate capability from the core companion app. A device may run the companion features without being suitable for the on-device model.</p>
+          <h2>CHASE Core v1 combined model profile.</h2>
+          <p>CHASE Core v1’s optional combined local model is a separate capability from the core companion app. A device may run the companion features without being suitable for the on-device model.</p>
           <div class="specs">
-            <div class="spec"><small>Total device RAM</small><strong>6 GB or more</strong><em>Recommended model profile</em></div>
-            <div class="spec"><small>Available RAM</small><strong>2 GB or more</strong><em>Free memory before loading the model</em></div>
+            <div class="spec"><small>Total device RAM</small><strong>6 GB+ phone recommended</strong><em>Recommended total device RAM for CHASE Core v1</em></div>
+            <div class="spec"><small>Available RAM</small><strong>1–2 GB active RAM target</strong><em>Active model runtime target; actual use depends on model and device</em></div>
             <div class="spec"><small>Compute</small><strong>Android-compatible CPU</strong><em>Actual inference speed varies by chipset</em></div>
             <div class="spec"><small>Model</small><strong>Optional download</strong><em>Not bundled into the base installer</em></div>
           </div>
